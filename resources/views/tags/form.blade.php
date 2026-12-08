@@ -63,6 +63,15 @@
                 </div>
             </div>
             
+            <div class="input">
+                <?php $rewrite = isset($item) ? $item->getconfig() : null; ?>
+                <label>{{ __('app.apps.rewrite') }}</label>
+                {!! Form::select('rewrite[when]', ['' => __('app.apps.rewrite_off'), 'remote' => __('app.apps.rewrite_remote'), 'lan' => __('app.apps.rewrite_lan')], $rewrite->when ?? '', ['class' => 'form-control']) !!}
+                <hr />
+                <label>{{ __('app.apps.rewrite_rules') }}</label>
+                {!! Form::textarea('rewrite[rules]', $rewrite->rules ?? '', ['class' => 'form-control', 'rows' => 3, 'placeholder' => "http://192.168.1.10 => https://nas.example.com"]) !!}
+            </div>
+
             <div id="sapconfig"></div>
             
         </div>

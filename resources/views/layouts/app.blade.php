@@ -152,6 +152,7 @@
         <script>addTriangleTo(app);</script>
         @endif
         @yield('scripts')
+        @include('partials.rewrite')
         
         <script id="custom_js">
         /* editable using the 'Settings > Advanced > Custom JavaScript' option */

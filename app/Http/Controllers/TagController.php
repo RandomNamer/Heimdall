@@ -65,6 +65,7 @@ class TagController extends Controller
         }
 
         $slug = str_slug($request->title, '-', 'en_US');
+        $request->merge(['description' => Item::rewriteConfig($request->input('rewrite'))]);
 
         $current_user = User::currentUser();
 
@@ -132,6 +133,7 @@ class TagController extends Controller
         }
 
         $slug = str_slug($request->title, '-', 'en_US');
+        $request->merge(['description' => Item::rewriteConfig($request->input('rewrite'))]);
         // set item type to tag
         $request->merge([
             'url' => $slug,

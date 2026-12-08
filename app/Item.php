@@ -363,11 +363,23 @@ class Item extends Model
         if ($this->enhanced()) {
             $config = $this->getconfig();
             if ($config) {
-                return (bool) $config->enabled;
+                return (bool) ($config->enabled ?? false);
             }
         }
 
         return false;
+    }
+
+    /**
+     * A tag's link rewrite: rules "from => to", applied when the dashboard is (or is not) opened on the LAN.
+     */
+    public static function rewriteConfig(?array $rewrite): ?string
+    {
+        if (empty($rewrite['when']) || empty(trim($rewrite['rules'] ?? ''))) {
+            return null;
+        }
+
+        return json_encode(['when' => $rewrite['when'], 'rules' => trim($rewrite['rules'])]);
     }
 
     /**
