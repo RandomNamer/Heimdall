@@ -1,0 +1,5 @@
+# Homelab image: LinuxServer's Heimdall image, with this fork's app in place of the release tarball it unpacks.
+# Bump the base (tag + digest) together with a rebase of this branch onto the matching Heimdall release.
+FROM lscr.io/linuxserver/heimdall:v2.8.5-ls376@sha256:c1bc09647df96934c03dd43676330948826b8544e07878bc13bef86e95342cec
+
+COPY . /app/www-tmp/
