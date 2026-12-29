@@ -65,6 +65,8 @@ return array (
   'apps.rewrite_off' => 'Never',
   'apps.rewrite_remote' => 'When the dashboard is not opened on the LAN',
   'apps.rewrite_lan' => 'When the dashboard is opened on the LAN',
+  'apps.rewrite_at_lan' => 'Links: on the LAN',
+  'apps.rewrite_at_remote' => 'Links: off the LAN',
   'apps.rewrite_rules' => 'Rewrite rules, one per line: from => to (first match wins)',
   'apps.title' => 'Title',
   'apps.hex' => 'Hex colour',
